@@ -1,0 +1,454 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-09-14 00:15:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tab_employee_details",
+  "section_employee_info",
+  "naming_series",
+  "employee_name",
+  "department",
+  "designation",
+  "column_break_emp",
+  "employee",
+  "date_of_joining",
+  "reporting_manager",
+  "reporting_manager_name",
+  "section_break_period",
+  "appraisal_type",
+  "other_appraisal_type",
+  "appraisal_period",
+  "column_break_period",
+  "review_date",
+  "status",
+  "tab_objectives",
+  "section_objectives",
+  "appraisal_template",
+  "objectives",
+  "section_obj_summary",
+  "total_weight",
+  "column_break_obj_score",
+  "total_weighted_objective_score",
+  "tab_competencies",
+  "section_competencies",
+  "competencies",
+  "section_comp_summary",
+  "average_competency_score",
+  "tab_training",
+  "training_plan",
+  "tab_summary",
+  "section_overall_summary",
+  "overall_score",
+  "overall_performance_rating",
+  "column_break_feedback",
+  "key_strengths",
+  "areas_for_improvement",
+  "section_recommendations",
+  "recommended_for_increment",
+  "proposed_increment_percent",
+  "recommended_for_promotion",
+  "proposed_title",
+  "recommended_for_pip",
+  "justification_comments",
+  "section_signoff",
+  "employee_acknowledgement",
+  "employee_signature_date",
+  "column_break_signoff",
+  "manager_signoff",
+  "manager_signature_date",
+  "hod_signoff",
+  "hr_manager_signoff"
+ ],
+ "fields": [
+  {
+   "fieldname": "tab_employee_details",
+   "fieldtype": "Tab Break",
+   "label": "Employee & Review Details"
+  },
+  {
+   "fieldname": "section_employee_info",
+   "fieldtype": "Section Break",
+   "label": "Employee Information"
+  },
+  {
+   "default": "G2-APP-.YYYY.-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "G2-APP-.YYYY.-.#####",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.department",
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "in_standard_filter": 1,
+   "label": "Department",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.designation",
+   "fieldname": "designation",
+   "fieldtype": "Data",
+   "label": "Designation",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_emp",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fetch_from": "employee.date_of_joining",
+   "fieldname": "date_of_joining",
+   "fieldtype": "Date",
+   "label": "Date of Joining",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "employee.reports_to",
+   "fieldname": "reporting_manager",
+   "fieldtype": "Data",
+   "label": "Reporting Manager",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reporting_manager_name",
+   "fieldtype": "Data",
+   "label": "Reporting Manager Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_period",
+   "fieldtype": "Section Break",
+   "label": "Review Period & Details"
+  },
+  {
+   "fieldname": "appraisal_type",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Appraisal Type",
+   "options": "Probation\nAnnual\nMid-Year\nPromotion\nOther",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.appraisal_type=='Other'",
+   "fieldname": "other_appraisal_type",
+   "fieldtype": "Data",
+   "label": "Other Appraisal Type"
+  },
+  {
+   "fieldname": "appraisal_period",
+   "fieldtype": "Data",
+   "label": "Appraisal Period"
+  },
+  {
+   "fieldname": "column_break_period",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "review_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Review Date"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 0,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nPending Review\nApproved\nRejected"
+  },
+  {
+   "fieldname": "tab_objectives",
+   "fieldtype": "Tab Break",
+   "label": "Key Objectives"
+  },
+  {
+   "description": "List the objectives agreed at the start of the review period. Weightings should total 100%. Score 1-5 Stars.",
+   "fieldname": "section_objectives",
+   "fieldtype": "Section Break",
+   "label": "Key Objectives & KPIs"
+  },
+  {
+   "description": "Select a template to auto-populate standard KPIs for this role, or add custom objectives.",
+   "fieldname": "appraisal_template",
+   "fieldtype": "Link",
+   "label": "Appraisal Template",
+   "options": "G2 Appraisal Template"
+  },
+  {
+   "fieldname": "objectives",
+   "fieldtype": "Table",
+   "label": "Objectives",
+   "options": "G2 Tech Appraisal Objective"
+  },
+  {
+   "fieldname": "section_obj_summary",
+   "fieldtype": "Section Break",
+   "label": "Objectives Summary"
+  },
+  {
+   "fieldname": "total_weight",
+   "fieldtype": "Percent",
+   "label": "Total Weight %",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_obj_score",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_weighted_objective_score",
+   "fieldtype": "Float",
+   "label": "Total Weighted Objective Score (out of 5)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_competencies",
+   "fieldtype": "Tab Break",
+   "label": "Core Competencies"
+  },
+  {
+   "description": "Rate each competency using the 1-5 Star scale.",
+   "fieldname": "section_competencies",
+   "fieldtype": "Section Break",
+   "label": "Core Competency Assessment"
+  },
+  {
+   "fieldname": "competencies",
+   "fieldtype": "Table",
+   "label": "Competencies",
+   "options": "G2 Tech Appraisal Competency"
+  },
+  {
+   "fieldname": "section_comp_summary",
+   "fieldtype": "Section Break",
+   "label": "Competencies Summary"
+  },
+  {
+   "fieldname": "average_competency_score",
+   "fieldtype": "Float",
+   "label": "Average Competency Score (out of 5)",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tab_training",
+   "fieldtype": "Tab Break",
+   "label": "Training Plan"
+  },
+  {
+   "fieldname": "training_plan",
+   "fieldtype": "Table",
+   "label": "Training & Development Plan",
+   "options": "G2 Tech Appraisal Training Plan"
+  },
+  {
+   "fieldname": "tab_summary",
+   "fieldtype": "Tab Break",
+   "label": "Summary & Sign-off"
+  },
+  {
+   "fieldname": "section_overall_summary",
+   "fieldtype": "Section Break",
+   "label": "Overall Performance Summary"
+  },
+  {
+   "fieldname": "summary_badge_html",
+   "fieldtype": "HTML"
+  },
+  {
+   "fieldname": "overall_performance_rating",
+   "fieldtype": "Select",
+   "label": "Overall Performance Rating",
+   "options": "Not Rated\nOutstanding\nExceeds Expectations\nMeets Expectations\nNeeds Improvement\nUnsatisfactory",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "overall_score",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Overall Score (out of 5)",
+   "precision": "2",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "key_strengths",
+   "fieldtype": "Small Text",
+   "label": "Key Strengths"
+  },
+  {
+   "fieldname": "areas_for_improvement",
+   "fieldtype": "Small Text",
+   "label": "Areas for Improvement"
+  },
+  {
+   "fieldname": "section_recommendations",
+   "fieldtype": "Section Break",
+   "label": "Increment, Bonus & Promotion Recommendations"
+  },
+  {
+   "default": "0",
+   "fieldname": "recommended_for_increment",
+   "fieldtype": "Check",
+   "label": "Recommended for Increment"
+  },
+  {
+   "depends_on": "eval:doc.recommended_for_increment==1",
+   "fieldname": "proposed_increment_percent",
+   "fieldtype": "Percent",
+   "label": "Proposed %"
+  },
+  {
+   "default": "0",
+   "fieldname": "recommended_for_promotion",
+   "fieldtype": "Check",
+   "label": "Recommended for Promotion"
+  },
+  {
+   "depends_on": "eval:doc.recommended_for_promotion==1",
+   "fieldname": "proposed_title",
+   "fieldtype": "Data",
+   "label": "Proposed Title"
+  },
+  {
+   "default": "0",
+   "fieldname": "recommended_for_pip",
+   "fieldtype": "Check",
+   "label": "Recommended for Performance Improvement Plan (PIP)"
+  },
+  {
+   "fieldname": "justification_comments",
+   "fieldtype": "Small Text",
+   "label": "Justification / Comments"
+  },
+  {
+   "fieldname": "section_signoff",
+   "fieldtype": "Section Break",
+   "label": "Acknowledgement & Sign-Off"
+  },
+  {
+   "default": "0",
+   "fieldname": "employee_acknowledgement",
+   "fieldtype": "Check",
+   "label": "Employee Acknowledged"
+  },
+  {
+   "fieldname": "employee_signature_date",
+   "fieldtype": "Date",
+   "label": "Employee Signature Date"
+  },
+  {
+   "fieldname": "column_break_signoff",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "manager_signoff",
+   "fieldtype": "Check",
+   "label": "Reporting Manager Signed"
+  },
+  {
+   "fieldname": "manager_signature_date",
+   "fieldtype": "Date",
+   "label": "Manager Signature Date"
+  },
+  {
+   "default": "0",
+   "fieldname": "hod_signoff",
+   "fieldtype": "Check",
+   "label": "Department Head / HOD Signed"
+  },
+  {
+   "default": "0",
+   "fieldname": "hr_manager_signoff",
+   "fieldtype": "Check",
+   "label": "HR Manager Reviewed & Filed"
+  }
+ ],
+ "idx": 0,
+ "istable": 0,
+ "links": [],
+ "modified": "2026-09-15 15:52:00.000000",
+ "modified_by": "Administrator",
+ "module": "G2 Appraisal",
+ "name": "G2 Tech Appraisal",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "HR User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Employee",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name"
+}

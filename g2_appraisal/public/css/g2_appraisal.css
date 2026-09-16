@@ -1,0 +1,40 @@
+/* 1. Hide heart/like and activity icons to match user requirements */
+[data-page-route^="List/G2 Tech Appraisal"] .list-row-like,
+[data-page-route^="List/G2 Tech Appraisal"] .list-row-comment-count,
+[data-page-route^="List/G2 Tech Appraisal"] .list-row-activity,
+[data-page-route^="List/G2 Tech Appraisal"] .list-row-like-count,
+[data-page-route^="List/G2 Tech Appraisal"] .like-action,
+[data-page-route^="List/G2 Tech Appraisal"] .list-liked-by-me,
+[data-page-route^="List/G2 Tech Appraisal"] .list-count,
+[data-page-route^="List/G2 Tech Objective"] .list-row-like,
+[data-page-route^="List/G2 Tech Objective"] .list-row-comment-count,
+[data-page-route^="List/G2 Tech Objective"] .list-row-activity,
+[data-page-route^="List/G2 Tech Objective"] .list-row-like-count,
+[data-page-route^="List/G2 Tech Objective"] .like-action,
+[data-page-route^="List/G2 Tech Objective"] .list-liked-by-me,
+[data-page-route^="List/G2 Tech Objective"] .list-count,
+[data-page-route^="List/G2 Tech Competency"] .list-row-like,
+[data-page-route^="List/G2 Tech Competency"] .list-row-comment-count,
+[data-page-route^="List/G2 Tech Competency"] .list-row-activity,
+[data-page-route^="List/G2 Tech Competency"] .list-row-like-count,
+[data-page-route^="List/G2 Tech Competency"] .like-action,
+[data-page-route^="List/G2 Tech Competency"] .list-liked-by-me,
+[data-page-route^="List/G2 Tech Competency"] .list-count,
+[data-page-route^="List/G2 Tech Training Plan"] .list-row-like,
+[data-page-route^="List/G2 Tech Training Plan"] .list-row-comment-count,
+[data-page-route^="List/G2 Tech Training Plan"] .list-row-activity,
+[data-page-route^="List/G2 Tech Training Plan"] .list-row-like-count,
+[data-page-route^="List/G2 Tech Training Plan"] .like-action,
+[data-page-route^="List/G2 Tech Training Plan"] .list-liked-by-me,
+[data-page-route^="List/G2 Tech Training Plan"] .list-count {
+    display: none !important;
+}
+
+
+
+/* Reset extreme margins */
+[data-page-route^="List/G2 Tech Appraisal"] .page-body .container,
+[data-page-route^="List/G2 Tech Appraisal"] .page-head .container {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+}
