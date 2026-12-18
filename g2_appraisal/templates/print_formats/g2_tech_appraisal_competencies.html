@@ -1,0 +1,84 @@
+<div class="g2-section-title">{{ _("Core Competencies") }}</div>
+<table class="g2-items-table" width="100%" cellspacing="0" cellpadding="0">
+	<thead>
+		<tr bgcolor="#1551C3">
+			<th class="text-center" width="6%" bgcolor="#1551C3" style="background-color:#1551C3; color:#ffffff; padding:10px 8px;">
+				<font color="#ffffff"><b>{{ _("SL") }}</b></font>
+			</th>
+			<th width="34%" bgcolor="#1551C3" style="background-color:#1551C3; color:#ffffff; padding:10px 8px;">
+				<font color="#ffffff"><b>{{ _("Competency") }}</b></font>
+			</th>
+			<th class="text-center" width="16%" bgcolor="#1551C3" style="background-color:#1551C3; color:#ffffff; padding:10px 8px;">
+				<font color="#ffffff"><b>{{ _("Self") }}</b></font>
+			</th>
+			<th class="text-center" width="16%" bgcolor="#1551C3" style="background-color:#1551C3; color:#ffffff; padding:10px 8px;">
+				<font color="#ffffff"><b>{{ _("Manager") }}</b></font>
+			</th>
+			<th width="28%" bgcolor="#1551C3" style="background-color:#1551C3; color:#ffffff; padding:10px 8px;">
+				<font color="#ffffff"><b>{{ _("Comments") }}</b></font>
+			</th>
+		</tr>
+	</thead>
+	<tbody>
+		{% if doc.competencies %}
+		{% for row in doc.competencies %}
+		<tr>
+			<td class="text-center" style="color:#c9a227; padding:10px 8px; border-bottom:1px solid #eeeeee;">
+				<font color="#c9a227"><b>{{ row.idx }}</b></font>
+			</td>
+			<td style="padding:10px 8px; border-bottom:1px solid #eeeeee;">
+				<font color="#000000"><b>{{ row.competency or "-" }}</b></font>
+			</td>
+			<td class="text-center" style="padding:10px 8px; border-bottom:1px solid #eeeeee;">
+				<font color="#c9a227"><b>{{ rating_stars(row.self_rating) }}</b></font>
+			</td>
+			<td class="text-center" style="padding:10px 8px; border-bottom:1px solid #eeeeee;">
+				<font color="#c9a227"><b>{{ rating_stars(row.mgr_rating) }}</b></font>
+			</td>
+			<td style="padding:10px 8px; border-bottom:1px solid #eeeeee;">
+				<font color="#555555">{{ row.comments or "" }}</font>
+			</td>
+		</tr>
+		{% endfor %}
+		{% else %}
+		<tr>
+			<td colspan="5" style="padding:10px 8px; border-bottom:1px solid #eeeeee; color:#888888;">
+				<font color="#888888">{{ _("No competencies recorded") }}</font>
+			</td>
+		</tr>
+		{% endif %}
+	</tbody>
+</table>
+
+<div class="g2-after-items">
+	<div class="g2-totals-wrap">
+		<table class="g2-totals-table" width="100%" cellspacing="0" cellpadding="0">
+			<tr>
+				<td class="g2-total-label" style="color:#888888; padding:5px 0;">
+					<font color="#888888">{{ _("Average Competency Score") }}</font>
+				</td>
+				<td class="g2-total-value" style="color:#000000; padding:5px 0; text-align:right;">
+					<font color="#000000"><b>{{ doc.get_formatted("average_competency_score") or "-" }} / 5</b></font>
+				</td>
+			</tr>
+		</table>
+		<table class="g2-total-box-table" width="100%" cellspacing="0" cellpadding="0" style="margin-top:10px; border-collapse:collapse;">
+			<tr>
+				<td bgcolor="#1551C3" style="background-color:#1551C3; color:#ffffff; padding:10px 14px;">
+					<font color="#ffffff"><b>{{ _("Overall Score") }}</b></font>
+				</td>
+				<td bgcolor="#1551C3" align="right" style="background-color:#1551C3; color:#ffffff; padding:10px 14px; text-align:right;">
+					<font color="#ffffff"><b>{{ doc.get_formatted("overall_score") or "-" }} / 5</b></font>
+				</td>
+			</tr>
+			<tr>
+				<td bgcolor="#1551C3" style="background-color:#1551C3; color:#ffffff; padding:10px 14px;">
+					<font color="#ffffff"><b>{{ _("Rating") }}</b></font>
+				</td>
+				<td bgcolor="#1551C3" align="right" style="background-color:#1551C3; color:#ffffff; padding:10px 14px; text-align:right;">
+					<font color="#ffffff"><b>{{ doc.overall_performance_rating or _("Not Rated") }}</b></font>
+				</td>
+			</tr>
+		</table>
+	</div>
+</div>

@@ -1,0 +1,64 @@
+<table class="g2-order-details g2-details-table" width="100%" cellspacing="0" cellpadding="0">
+	<tr>
+		<td class="g2-party" width="42%" valign="top" style="padding-right:16px;">
+			<div class="g2-party-label">{{ _("Employee") }}</div>
+			<div class="g2-party-name">{{ doc.employee_name or doc.employee or "-" }}</div>
+			<div class="g2-party-tax-id">{{ doc.employee or "" }}</div>
+			<div class="g2-party-address">
+				{% if doc.designation %}{{ doc.designation }}{% endif %}
+				{% if doc.designation and doc.department %}<br>{% endif %}
+				{% if doc.department %}{{ doc.department }}{% endif %}
+			</div>
+		</td>
+		<td class="g2-meta-fields" width="58%" valign="top">
+			<table class="g2-meta-table" width="100%" cellspacing="0" cellpadding="0">
+				<tr>
+					<td class="g2-meta-item" width="50%" valign="top" style="padding:0 10px 10px 0;">
+						<div class="g2-meta-label">{{ _("Appraisal No") }}</div>
+						<div class="g2-meta-value">{{ g2_doc_number }}</div>
+					</td>
+					<td class="g2-meta-item" width="50%" valign="top" style="padding:0 0 10px 10px;">
+						<div class="g2-meta-label">{{ _("Appraisal Type") }}</div>
+						<div class="g2-meta-value">{{ appraisal_type_label or "-" }}</div>
+					</td>
+				</tr>
+				<tr>
+					<td class="g2-meta-item" width="50%" valign="top" style="padding:0 10px 10px 0;">
+						<div class="g2-meta-label">{{ _("Appraisal Period") }}</div>
+						<div class="g2-meta-value">{{ doc.appraisal_period or "-" }}</div>
+					</td>
+					<td class="g2-meta-item" width="50%" valign="top" style="padding:0 0 10px 10px;">
+						<div class="g2-meta-label">{{ _("Review Date") }}</div>
+						<div class="g2-meta-value">{{ doc.get_formatted("review_date") if doc.review_date else "-" }}</div>
+					</td>
+				</tr>
+				<tr>
+					<td class="g2-meta-item" width="50%" valign="top" style="padding:0 10px 0 0;">
+						<div class="g2-meta-label">{{ _("Date of Joining") }}</div>
+						<div class="g2-meta-value">{{ doc.get_formatted("date_of_joining") if doc.date_of_joining else "-" }}</div>
+					</td>
+					<td class="g2-meta-item" width="50%" valign="top" style="padding:0 0 0 10px;">
+						<div class="g2-meta-label">{{ _("Reporting Manager") }}</div>
+						<div class="g2-meta-value">{{ doc.reporting_manager_name or doc.reporting_manager or "-" }}</div>
+					</td>
+				</tr>
+				{% if doc.appraisal_template or doc.status %}
+				<tr>
+					<td class="g2-meta-item" width="50%" valign="top" style="padding:10px 10px 0 0;">
+						{% if doc.appraisal_template %}
+						<div class="g2-meta-label">{{ _("Template") }}</div>
+						<div class="g2-meta-value">{{ doc.appraisal_template }}</div>
+						{% endif %}
+					</td>
+					<td class="g2-meta-item" width="50%" valign="top" style="padding:10px 0 0 10px;">
+						{% if doc.status %}
+						<div class="g2-meta-label">{{ _("Status") }}</div>
+						<div class="g2-meta-value">{{ doc.status }}</div>
+						{% endif %}
+					</td>
+				</tr>
+				{% endif %}
+			</table>
+		</td>
+	</tr>
+</table>

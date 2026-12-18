@@ -1,0 +1,119 @@
+<div class="g2-print-format page-break">
+	{% set company = frappe.db.get_value("Employee", doc.employee, "company") if doc.employee else None %}
+	{% set company = company or frappe.defaults.get_user_default("Company") %}
+	{% set company = company or frappe.db.get_single_value("Global Defaults", "default_company") %}
+	{% set company_doc = frappe.get_cached_doc("Company", company) if company else None %}
+	{% set g2_doc_number = doc.name %}
+	{% set appraisal_type_label = doc.other_appraisal_type if doc.appraisal_type == "Other" and doc.other_appraisal_type else doc.appraisal_type %}
+
+	<div class="g2-content">
+		{% if doc.status and doc.status != "Approved" %}
+		<div class="g2-status-banner">{{ doc.status | upper }}</div>
+		{% endif %}
+
+		<table class="g2-header" width="100%" cellspacing="0" cellpadding="0">
+			<tr>
+				<td class="g2-header-left" valign="top" style="padding-right:16px;">
+					<img
+						src="{{ frappe.utils.get_url('/assets/g2_appraisal/images/g2-logo-header-v2.png') }}"
+						class="g2-logo-full"
+						alt="G2 Technology"
+					/>
+					{% include "templates/print_formats/g2_appraisal_header_company.html" %}
+				</td>
+				<td class="g2-doc-title-wrap" valign="top" align="right" style="text-align:right; white-space:nowrap;">
+					<h1 class="g2-doc-title">{{ _("APPRAISAL") }}</h1>
+					<div class="g2-doc-number">{{ g2_doc_number }}</div>
+				</td>
+			</tr>
+		</table>
+
+		{% include "templates/print_formats/g2_tech_appraisal_details.html" %}
+		{% include "templates/print_formats/g2_tech_appraisal_objectives.html" %}
+		{% include "templates/print_formats/g2_tech_appraisal_competencies.html" %}
+		{% include "templates/print_formats/g2_tech_appraisal_training.html" %}
+
+		<table class="g2-note-grid" width="100%" cellspacing="0" cellpadding="0">
+			<tr>
+				<td class="g2-note-card" width="49%" valign="top">
+					<div class="g2-terms-title">{{ _("Key Strengths") }}</div>
+					{{ (doc.key_strengths or "-") | replace("\n", "<br>") }}
+				</td>
+				<td width="2%"></td>
+				<td class="g2-note-card" width="49%" valign="top">
+					<div class="g2-terms-title">{{ _("Areas for Improvement") }}</div>
+					{{ (doc.areas_for_improvement or "-") | replace("\n", "<br>") }}
+				</td>
+			</tr>
+		</table>
+
+		<div class="g2-note-card" style="margin-top:16px;">
+			<div class="g2-terms-title">{{ _("Recommendations") }}</div>
+			<div class="g2-bank-line">
+				<span>{{ _("Increment") }}:</span>
+				{% if doc.recommended_for_increment %}
+					<font color="#1551C3"><b>{{ _("Yes") }}{% if doc.proposed_increment_percent %} — {{ doc.get_formatted("proposed_increment_percent") }}{% endif %}</b></font>
+				{% else %}
+					<font color="#888888">{{ _("No") }}</font>
+				{% endif %}
+			</div>
+			<div class="g2-bank-line">
+				<span>{{ _("Promotion") }}:</span>
+				{% if doc.recommended_for_promotion %}
+					<font color="#1551C3"><b>{{ _("Yes") }}{% if doc.proposed_title %} — {{ doc.proposed_title }}{% endif %}</b></font>
+				{% else %}
+					<font color="#888888">{{ _("No") }}</font>
+				{% endif %}
+			</div>
+			<div class="g2-bank-line">
+				<span>{{ _("PIP") }}:</span>
+				{% if doc.recommended_for_pip %}
+					<font color="#c0392b"><b>{{ _("Yes") }}</b></font>
+				{% else %}
+					<font color="#888888">{{ _("No") }}</font>
+				{% endif %}
+			</div>
+			{% if doc.justification_comments %}
+			<div class="g2-bank-line" style="margin-top:8px;">
+				<span>{{ _("Justification") }}:</span>
+				{{ doc.justification_comments | replace("\n", "<br>") }}
+			</div>
+			{% endif %}
+		</div>
+
+		<table class="g2-sign-row" width="100%" cellspacing="0" cellpadding="0">
+			<tr>
+				<td class="g2-sign-box" width="24%" valign="top">
+					<div class="g2-sign-line"></div>
+					<div class="g2-sign-label">{{ _("Employee") }}</div>
+					<div class="g2-sign-meta">
+						{% if doc.employee_acknowledgement %}{{ _("Acknowledged") }}{% endif %}
+						{% if doc.employee_signature_date %}<br>{{ doc.get_formatted("employee_signature_date") }}{% endif %}
+					</div>
+				</td>
+				<td class="g2-sign-box" width="24%" valign="top">
+					<div class="g2-sign-line"></div>
+					<div class="g2-sign-label">{{ _("Reporting Manager") }}</div>
+					<div class="g2-sign-meta">
+						{% if doc.manager_signoff %}{{ _("Signed") }}{% endif %}
+						{% if doc.manager_signature_date %}<br>{{ doc.get_formatted("manager_signature_date") }}{% endif %}
+					</div>
+				</td>
+				<td class="g2-sign-box" width="24%" valign="top">
+					<div class="g2-sign-line"></div>
+					<div class="g2-sign-label">{{ _("Department Head") }}</div>
+					<div class="g2-sign-meta">
+						{% if doc.hod_signoff %}{{ _("Signed") }}{% endif %}
+					</div>
+				</td>
+				<td class="g2-sign-box" width="24%" valign="top">
+					<div class="g2-sign-line"></div>
+					<div class="g2-sign-label">{{ _("HR Manager") }}</div>
+					<div class="g2-sign-meta">
+						{% if doc.hr_manager_signoff %}{{ _("Reviewed & Filed") }}{% endif %}
+					</div>
+				</td>
+			</tr>
+		</table>
+	</div>
+</div>

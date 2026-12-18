@@ -80,17 +80,18 @@ app_include_js = [
 # Jinja
 # ----------
 
-# add methods and filters to jinja environment
-# jinja = {
-# 	"methods": "g2_appraisal.utils.jinja_methods",
-# 	"filters": "g2_appraisal.utils.jinja_filters"
-# }
+jinja = {
+	"methods": [
+		"g2_appraisal.print_utils.rating_stars",
+	]
+}
 
 # Installation
 # ------------
 
 # before_install = "g2_appraisal.install.before_install"
-# after_install = "g2_appraisal.install.after_install"
+after_install = "g2_appraisal.install.after_install"
+after_migrate = "g2_appraisal.install.after_migrate"
 
 # Uninstallation
 # ------------
